@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ErgoChair UZ — Zamonaviy Ofis va Geymer Kreslolari</title>
+    <script src="https://tailwindcss.com"></script>
+    <style>
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <!-- Yuqori menyu -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-indigo-600">ErgoChair<span class="text-gray-800">.uz</span></a>
+            <nav class="hidden md:flex space-x-6 font-medium">
+                <a href="#katalog" class="hover:text-indigo-600">Katalog</a>
+                <a href="#afzalliklar" class="hover:text-indigo-600">Afzalliklar</a>
+                <a href="#buyurtma" class="hover:text-indigo-600">Buyurtma berish</a>
+            </nav>
+            <a href="#buyurtma" class="bg-indigo-600 text-white px-5 py-2 rounded-lg font-medium hover:bg-indigo-700 transition">
+                Buyurtma berish
+            </a>
+        </div>
+    </header>
+
+    <!-- Asosiy ekran (Hero) -->
+    <section class="bg-gradient-to-r from-indigo-900 to-gray-900 text-white py-20 px-4">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+            <div>
+                <span class="bg-indigo-600 text-xs uppercase tracking-wider px-3 py-1 rounded-full font-semibold">Toshkent bo‘ylab bepul yetkazish</span>
+                <h1 class="text-4xl md:text-5xl font-extrabold mt-4 leading-tight">
+                    Bel og‘rig‘ini unuting: Ortopedik ofis va geymer kreslolari
+                </h1>
+                <p class="text-gray-300 mt-4 text-lg">
+                    Kuni bo‘yi kompyuter qarshisida ishlovchilar uchun maxsus ishlab chiqilgan ergonomik kreslolar. 1 yil rasmiy kafolat!
+                </p>
+                <div class="mt-8 flex flex-wrap gap-4">
+                    <a href="#buyurtma" class="bg-indigo-600 hover:bg-indigo-500 text-white px-7 py-3.5 rounded-xl font-semibold text-lg transition">
+                        Hoziroq buyurtma berish
+                    </a>
+                    <a href="#katalog" class="border border-gray-400 hover:border-white text-white px-7 py-3.5 rounded-xl font-semibold text-lg transition">
+                        Narxlarni ko‘rish
+                    </a>
+                </div>
+            </div>
+            <div class="flex justify-center">
+                <img src="https://unsplash.com" alt="Ofis kreslosi" class="rounded-2xl shadow-2xl max-h-96 object-cover">
+            </div>
+        </div>
+    </section>
+
+    <!-- Katalog bo'limi -->
+    <section id="katalog" class="py-16 px-4 max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-center mb-4">Ommabop modellar</h2>
+        <p class="text-gray-600 text-center mb-12">O‘zingizga mos kresloni tanlang va 1 daqiqada buyurtma qoldiring</p>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- 1-kreslo -->
+            <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition flex flex-col justify-between">
+                <div>
+                    <img src="https://unsplash.com" alt="Ofis Standart" class="w-full h-60 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold">Ofis Pro Mesh</h3>
+                        <p class="text-gray-500 text-sm mt-2">Nafas oluvchi to‘rli orqa qism, bel tayanchi, balandligi sozlanadi.</p>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <div class="text-2xl font-extrabold text-indigo-600 mb-4">1 250 000 so‘m</div>
+                    <button onclick="selectChair('Ofis Pro Mesh (1 250 000 so‘m)')" class="w-full bg-gray-900 hover:bg-indigo-600 text-white py-3 rounded-xl font-medium transition">
+                        Tanlash
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2-kreslo -->
+            <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition border-2 border-indigo-600 flex flex-col justify-between">
+                <div>
+                    <div class="bg-indigo-600 text-white text-center text-xs font-bold py-1 uppercase">Eng ko‘p sotilgan</div>
+                    <img src="https://unsplash.com" alt="Geymer Kreslo" class="w-full h-60 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold">Cyber Gamer X1</h3>
+                        <p class="text-gray-500 text-sm mt-2">180° yotish funksiyasi, bo‘yin va bel yostiqchalari, metall karkas.</p>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <div class="text-2xl font-extrabold text-indigo-600 mb-4">1 850 000 so‘m</div>
+                    <button onclick="selectChair('Cyber Gamer X1 (1 850 000 so‘m)')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-xl font-medium transition">
+                        Tanlash
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3-kreslo -->
+            <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition flex flex-col justify-between">
+                <div>
+                    <img src="https://unsplash.com" alt="Rahbar kreslosi" class="w-full h-60 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold">Boss Leather Lux</h3>
+                        <p class="text-gray-500 text-sm mt-2">Yuqori sifatli eko-charm, yumshoq o‘rindiq, 150 kg gacha vazn ko‘taradi.</p>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <div class="text-2xl font-extrabold text-indigo-600 mb-4">2 400 000 so‘m</div>
+                    <button onclick="selectChair('Boss Leather Lux (2 400 000 so‘m)')" class="w-full bg-gray-900 hover:bg-indigo-600 text-white py-3 rounded-xl font-medium transition">
+                        Tanlash
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Afzalliklar -->
+    <section id="afzalliklar" class="bg-white py-14 px-4 border-y">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8 text-center">
+            <div class="p-4">
+                <div class="text-3xl font-bold text-indigo-600 mb-2">2 soatda</div>
+                <h4 class="font-bold text-lg">Tezkor yetkazish</h4>
+                <p class="text-gray-500 text-sm mt-1">Toshkent shahri bo‘ylab bepul yetkazib, yig‘ib beramiz.</p>
+            </div>
+            <div class="p-4">
+                <div class="text-3xl font-bold text-indigo-600 mb-2">12 oy</div>
+                <h4 class="font-bold text-lg">Rasmiy kafolat</h4>
+                <p class="text-gray-500 text-sm mt-1">Gazlift va g‘ildiraklariga to‘liq kafolat beriladi.</p>
+            </div>
+            <div class="p-4">
+                <div class="text-3xl font-bold text-indigo-600 mb-2">To‘lov</div>
+                <h4 class="font-bold text-lg">Qabul qilganda</h4>
+                <p class="text-gray-500 text-sm mt-1">Oldindan to‘lov yo‘q. Kresloni ko‘rib, tekshirib to‘laysiz.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Buyurtma formasi -->
+    <section id="buyurtma" class="py-16 px-4 max-w-xl mx-auto">
+        <div class="bg-white p-8 rounded-2xl shadow-lg border">
+            <h2 class="text-2xl font-bold text-center mb-2">Buyurtma qoldirish</h2>
+            <p class="text-gray-500 text-center text-sm mb-6">Ma’lumotlaringizni qoldiring, menejerimiz 5 daqiqada bog‘lanadi</p>
+
+            <form id="orderForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium mb-1">Ismingiz *</label>
+                    <input type="text" id="name" required placeholder="Masalan: Sardor" class="w-full px-4 py-3 rounded-xl border focus:outline-none focus:border-indigo-600">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium mb-1">Telefon raqamingiz *</label>
+                    <input type="tel" id="phone" required placeholder="+998 90 123 45 67" class="w-full px-4 py-3 rounded-xl border focus:outline-none focus:border-indigo-600">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium mb-1">Kreslo modeli</label>
+                    <select id="chair" class="w-full px-4 py-3 rounded-xl border focus:outline-none focus:border-indigo-600 bg-white">
+                        <option value="Ofis Pro Mesh (1 250 000 so‘m)">Ofis Pro Mesh — 1 250 000 so‘m</option>
+                        <option value="Cyber Gamer X1 (1 850 000 so‘m)">Cyber Gamer X1 — 1 850 000 so‘m</option>
+                        <option value="Boss Leather Lux (2 400 000 so‘m)">Boss Leather Lux — 2 400 000 so‘m</option>
+                        <option value="Maslahat kerak">Hali tanlamadim, maslahat kerak</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium mb-1">Qo‘shimcha izoh (ixtiyoriy)</label>
+                    <input type="text" id="note" placeholder="Manzil yoki rang bo‘yicha istaklar" class="w-full px-4 py-3 rounded-xl border focus:outline-none focus:border-indigo-600">
+                </div>
+
