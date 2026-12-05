@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ErgoChair UZ — Kreslolar</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+  body { background: #f3f4f6; color: #1f2937; }
+  header { background: #ffffff; padding: 15px 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; }
+  .logo { font-size: 24px; font-weight: bold; color: #4f46e5; text-decoration: none; }
+  .btn { background: #4f46e5; color: #fff; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: bold; border: none; cursor: pointer; display: inline-block; }
+  .hero { background: #1e1b4b; color: #fff; padding: 60px 20px; text-align: center; }
+  .hero h1 { font-size: 34px; margin-bottom: 15px; }
+  .hero p { color: #d1d5db; max-width: 600px; margin: 0 auto 25px; font-size: 18px; }
+  .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .card { background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); text-align: center; }
+  .icon { font-size: 60px; margin-bottom: 10px; }
+  .price { font-size: 22px; font-weight: bold; color: #4f46e5; margin: 15px 0; }
+  .form-box { max-width: 450px; margin: 40px auto; background: #fff; padding: 30px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+  input, select { width: 100%; padding: 12px; margin: 8px 0 16px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; }
+  .ok { display: none; background: #d1fae5; color: #065f46; padding: 12px; border-radius: 8px; margin-top: 15px; text-align: center; font-weight: bold; }
+  footer { background: #111827; color: #9ca3af; text-align: center; padding: 20px; margin-top: 40px; }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="logo">ErgoChair.uz</a>
+  <a href="#buyurtma" class="btn">Buyurtma berish</a>
+</header>
+
+<section class="hero">
+  <h1>Ortopedik ofis va geymer kreslolari</h1>
+  <p>Toshkent bo‘ylab 2 soatda bepul yetkazib beramiz. 12 oy rasmiy kafolat!</p>
+  <a href="#buyurtma" class="btn">Hoziroq buyurtma berish</a>
+</section>
+
+<div class="container">
+  <h2 style="text-align:center; margin-bottom:25px;">Ommabop modellar</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="icon">🪑</div>
+      <h3>Ofis Pro Mesh</h3>
+      <p style="color:#666; margin-top:8px;">To‘rli orqa qism, bel tayanchi</p>
+      <div class="price">1 250 000 so‘m</div>
+      <button class="btn" style="width:100%" onclick="tanla('Ofis Pro Mesh')">Tanlash</button>
+    </div>
+    <div class="card" style="border: 2px solid #4f46e5;">
+      <div class="icon">🎮</div>
+      <h3>Cyber Gamer X1</h3>
+      <p style="color:#666; margin-top:8px;">180° yotish, bo‘yin va bel yostiqchasi</p>
+      <div class="price">1 850 000 so‘m</div>
+      <button class="btn" style="width:100%" onclick="tanla('Cyber Gamer X1')">Tanlash</button>
+    </div>
+    <div class="card">
+      <div class="icon">🛋️</div>
+      <h3>Boss Leather Lux</h3>
+      <p style="color:#666; margin-top:8px;">Eko-charm, 150 kg gacha vazn</p>
+      <div class="price">2 400 000 so‘m</div>
+      <button class="btn" style="width:100%" onclick="tanla('Boss Leather Lux')">Tanlash</button>
+    </div>
+  </div>
+</div>
+
+<div id="buyurtma" class="form-box">
+  <h2 style="text-align:center; margin-bottom:15px;">Buyurtma qoldirish</h2>
+  <form id="f">
+    <label>Ismingiz *</label>
+    <input type="text" id="ism" required placeholder="Sardor">
+    <label>Telefon raqamingiz *</label>
+    <input type="tel" id="tel" required placeholder="+998 90 123 45 67">
+    <label>Kreslo modeli</label>
+    <select id="model">
+      <option>Ofis Pro Mesh</option>
+      <option>Cyber Gamer X1</option>
+      <option>Boss Leather Lux</option>
+    </select>
+    <button type="submit" class="btn" style="width:100%; font-size:18px;">Yuborish</button>
+  </form>
+  <div id="ok" class="ok">Rahmat! So‘rovnomangiz qabul qilindi.</div>
+</div>
+
+<footer>© 2026 ErgoChair.uz — Toshkent</footer>
+
+<script>
+  const WEBHOOK_URL = "";
+  function tanla(nom) {
+    document.getElementById('model').value = nom;
+    document.getElementById('buyurtma').scrollIntoView({behavior:'smooth'});
+  }
+  document.getElementById('f').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const data = {
+      ism: document.getElementById('ism').value,
+      telefon: document.getElementById('tel').value,
+      model: document.getElementById('model').value
+    };
+    if (WEBHOOK_URL) {
+      await fetch(WEBHOOK_URL, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data) });
+    }
+    document.getElementById('f').reset();
+    document.getElementById('ok').style.display = 'block';
+  });
+</script>
+</body>
+</html>
