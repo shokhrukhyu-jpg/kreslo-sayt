@@ -3,106 +3,155 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ErgoChair UZ — Kreslolar</title>
+<title>ErgoChair UZ — Premium Kreslolar</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
-  body { background: #f3f4f6; color: #1f2937; }
-  header { background: #ffffff; padding: 15px 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; }
-  .logo { font-size: 24px; font-weight: bold; color: #4f46e5; text-decoration: none; }
-  .btn { background: #4f46e5; color: #fff; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: bold; border: none; cursor: pointer; display: inline-block; }
-  .hero { background: #1e1b4b; color: #fff; padding: 60px 20px; text-align: center; }
-  .hero h1 { font-size: 34px; margin-bottom: 15px; }
-  .hero p { color: #d1d5db; max-width: 600px; margin: 0 auto 25px; font-size: 18px; }
-  .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-  .card { background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); text-align: center; }
-  .icon { font-size: 60px; margin-bottom: 10px; }
-  .price { font-size: 22px; font-weight: bold; color: #4f46e5; margin: 15px 0; }
-  .form-box { max-width: 450px; margin: 40px auto; background: #fff; padding: 30px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
-  input, select { width: 100%; padding: 12px; margin: 8px 0 16px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; }
-  .ok { display: none; background: #d1fae5; color: #065f46; padding: 12px; border-radius: 8px; margin-top: 15px; text-align: center; font-weight: bold; }
-  footer { background: #111827; color: #9ca3af; text-align: center; padding: 20px; margin-top: 40px; }
+  :root { --p: #4f46e5; --dark: #0f172a; --bg: #f8fafc; --gray: #64748b; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--dark); line-height: 1.6; }
+  header { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 99; border-bottom: 1px solid #e2e8f0; }
+  .nav { max-width: 1140px; margin: 0 auto; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+  .logo { font-size: 24px; font-weight: 900; color: var(--dark); text-decoration: none; }
+  .logo span { color: var(--p); }
+  .links { display: flex; gap: 25px; }
+  .links a { text-decoration: none; color: #334155; font-weight: 600; font-size: 15px; }
+  .btn { background: linear-gradient(135deg, #4f46e5, #6366f1); color: #fff; padding: 11px 24px; border-radius: 10px; text-decoration: none; font-weight: 700; border: none; cursor: pointer; box-shadow: 0 8px 20px -5px rgba(79,70,229,0.4); transition: 0.2s; display: inline-block; }
+  .btn:hover { transform: translateY(-2px); }
+  .hero { background: radial-gradient(circle at top right, #1e1b4b, #0f172a 75%); color: #fff; padding: 80px 20px; }
+  .hero-in { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
+  .pill { display: inline-block; background: rgba(99,102,241,0.2); border: 1px solid rgba(99,102,241,0.5); color: #a5b4fc; padding: 6px 14px; border-radius: 50px; font-size: 13px; font-weight: 700; margin-bottom: 20px; }
+  .hero h1 { font-size: 42px; line-height: 1.15; font-weight: 900; margin-bottom: 18px; }
+  .hero h1 span { color: #818cf8; }
+  .hero p { color: #cbd5e1; font-size: 17px; margin-bottom: 30px; }
+  .stats { display: flex; gap: 30px; margin-top: 35px; padding-top: 25px; border-top: 1px solid rgba(255,255,255,0.1); }
+  .stats b { font-size: 24px; display: block; }
+  .stats small { color: #94a3b8; font-size: 13px; }
+  .hero-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); border-radius: 24px; padding: 40px; text-align: center; box-shadow: 0 25px 50px rgba(0,0,0,0.4); }
+  .sec { max-width: 1140px; margin: 0 auto; padding: 75px 20px; }
+  .head { text-align: center; margin-bottom: 45px; }
+  .head span { color: var(--p); font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+  .head h2 { font-size: 34px; font-weight: 900; margin-top: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+  .card { background: #fff; border-radius: 20px; padding: 28px; border: 1px solid #e2e8f0; display: flex; flex-direction: column; justify-content: space-between; transition: 0.3s; position: relative; }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 20px 35px -10px rgba(15,23,42,0.1); }
+  .card.pop { border: 2px solid var(--p); }
+  .tag { position: absolute; top: 16px; right: 16px; background: var(--p); color: #fff; font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 20px; }
+  .icon-box { height: 120px; background: linear-gradient(135deg, #eef2ff, #e0e7ff); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 60px; margin-bottom: 20px; }
+  .card h3 { font-size: 22px; font-weight: 800; margin-bottom: 10px; }
+  .list { list-style: none; margin: 15px 0 20px; border-top: 1px solid #f1f5f9; padding-top: 12px; }
+  .list li { font-size: 14px; color: #475569; margin-bottom: 7px; }
+  .list li::before { content: "✓ "; color: #10b981; font-weight: 900; }
+  .price { font-size: 24px; font-weight: 900; color: var(--dark); margin-bottom: 16px; }
+  .price s { font-size: 14px; color: #94a3b8; font-weight: 500; margin-left: 6px; }
+  .why { background: #fff; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
+  .why-box { padding: 24px; background: var(--bg); border-radius: 16px; border: 1px solid #e2e8f0; }
+  .why-box b { font-size: 18px; display: block; margin: 10px 0 6px; }
+  .order { background: linear-gradient(135deg, #1e1b4b, #0f172a); border-radius: 28px; padding: 50px 35px; color: #fff; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .form { background: #fff; color: var(--dark); padding: 30px; border-radius: 20px; }
+  .form label { display: block; font-size: 12px; font-weight: 800; text-transform: uppercase; color: #475569; margin-bottom: 5px; }
+  .form input, .form select { width: 100%; padding: 12px 14px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 15px; margin-bottom: 15px; }
+  .form input:focus, .form select:focus { outline: none; border-color: var(--p); }
+  .ok { display: none; margin-top: 14px; padding: 14px; background: #dcfce7; color: #166534; border-radius: 10px; font-weight: 700; text-align: center; }
+  footer { background: #090d16; color: #94a3b8; text-align: center; padding: 30px 20px; font-size: 14px; }
+  @media (max-width: 800px) { .hero-in, .order { grid-template-columns: 1fr; } .links { display: none; } .hero h1 { font-size: 32px; } }
 </style>
 </head>
 <body>
 
 <header>
-  <a href="#" class="logo">ErgoChair.uz</a>
-  <a href="#buyurtma" class="btn">Buyurtma berish</a>
+  <div class="nav">
+    <a href="#" class="logo">💺 Ergo<span>Chair</span></a>
+    <div class="links"><a href="#katalog">Katalog</a><a href="#afzallik">Nega biz?</a><a href="#sharh">Sharhlar</a></div>
+    <a href="#buyurtma" class="btn">Buyurtma berish</a>
+  </div>
 </header>
 
 <section class="hero">
-  <h1>Ortopedik ofis va geymer kreslolari</h1>
-  <p>Toshkent bo‘ylab 2 soatda bepul yetkazib beramiz. 12 oy rasmiy kafolat!</p>
-  <a href="#buyurtma" class="btn">Hoziroq buyurtma berish</a>
-</section>
-
-<div class="container">
-  <h2 style="text-align:center; margin-bottom:25px;">Ommabop modellar</h2>
-  <div class="grid">
-    <div class="card">
-      <div class="icon">🪑</div>
-      <h3>Ofis Pro Mesh</h3>
-      <p style="color:#666; margin-top:8px;">To‘rli orqa qism, bel tayanchi</p>
-      <div class="price">1 250 000 so‘m</div>
-      <button class="btn" style="width:100%" onclick="tanla('Ofis Pro Mesh')">Tanlash</button>
+  <div class="hero-in">
+    <div>
+      <div class="pill">⚡ Toshkent bo‘ylab 2 soatda bepul yetkazish</div>
+      <h1>Bel og‘rig‘ini unuting: <span>Premium</span> ortopedik kreslolar</h1>
+      <p>Dasturchilar, geymerlar va rahbarlar uchun maxsus ishlab chiqilgan ergonomik kreslolar. Umurtqa pog‘onasini to‘g‘ri ushlab turadi.</p>
+      <a href="#buyurtma" class="btn">Kreslo tanlash →</a>
+      <div class="stats">
+        <div><b>1 400+</b><small>Mamnun mijozlar</small></div>
+        <div><b>12 oy</b><small>Rasmiy kafolat</small></div>
+        <div><b>0 so‘m</b><small>Oldindan to‘lov</small></div>
+      </div>
     </div>
-    <div class="card" style="border: 2px solid #4f46e5;">
-      <div class="icon">🎮</div>
-      <h3>Cyber Gamer X1</h3>
-      <p style="color:#666; margin-top:8px;">180° yotish, bo‘yin va bel yostiqchasi</p>
-      <div class="price">1 850 000 so‘m</div>
-      <button class="btn" style="width:100%" onclick="tanla('Cyber Gamer X1')">Tanlash</button>
-    </div>
-    <div class="card">
-      <div class="icon">🛋️</div>
-      <h3>Boss Leather Lux</h3>
-      <p style="color:#666; margin-top:8px;">Eko-charm, 150 kg gacha vazn</p>
-      <div class="price">2 400 000 so‘m</div>
-      <button class="btn" style="width:100%" onclick="tanla('Boss Leather Lux')">Tanlash</button>
+    <div class="hero-box">
+      <div style="font-size:90px; margin-bottom:15px;">💺</div>
+      <h3 style="font-size:22px; margin-bottom:8px;">ErgoPro Series 2026</h3>
+      <p style="font-size:14px; margin-bottom:0;">150 kg gacha yuk • Po‘lat karkas • Koreya to‘rli matosi</p>
     </div>
   </div>
-</div>
+</section>
 
-<div id="buyurtma" class="form-box">
-  <h2 style="text-align:center; margin-bottom:15px;">Buyurtma qoldirish</h2>
-  <form id="f">
-    <label>Ismingiz *</label>
-    <input type="text" id="ism" required placeholder="Sardor">
-    <label>Telefon raqamingiz *</label>
-    <input type="tel" id="tel" required placeholder="+998 90 123 45 67">
-    <label>Kreslo modeli</label>
-    <select id="model">
-      <option>Ofis Pro Mesh</option>
-      <option>Cyber Gamer X1</option>
-      <option>Boss Leather Lux</option>
-    </select>
-    <button type="submit" class="btn" style="width:100%; font-size:18px;">Yuborish</button>
-  </form>
-  <div id="ok" class="ok">Rahmat! So‘rovnomangiz qabul qilindi.</div>
-</div>
+<section id="katalog" class="sec">
+  <div class="head"><span>Kolleksiya 2026</span><h2>O‘zingizga mos modelni tanlang</h2></div>
+  <div class="grid">
+    <div class="card">
+      <div>
+        <div class="icon-box">🪑</div>
+        <h3>ErgoMesh Pro</h3>
+        <ul class="list">
+          <li>Nafas oluvchi Koreya to‘rli matosi</li>
+          <li>Dinamik bel tayanchi (Lumbar)</li>
+          <li>120 kg gacha maksimal yuk</li>
+        </ul>
+      </div>
+      <div>
+        <div class="price">1 350 000 so‘m <s>1 600 000</s></div>
+        <button class="btn" style="width:100%; background:#0f172a;" onclick="tanla('ErgoMesh Pro (1 350 000 so‘m)')">Tanlash</button>
+      </div>
+    </div>
+    <div class="card pop">
+      <div class="tag">🔥 Xit savdo</div>
+      <div>
+        <div class="icon-box">🎮</div>
+        <h3>CyberTitan X1</h3>
+        <ul class="list">
+          <li>180° gradusgacha yotish mexanizmi</li>
+          <li>Bo‘yin va bel ortopedik yostiqchalari</li>
+          <li>150 kg gacha kuchaytirilgan gazlift</li>
+        </ul>
+      </div>
+      <div>
+        <div class="price">1 890 000 so‘m <s>2 250 000</s></div>
+        <button class="btn" style="width:100%;" onclick="tanla('CyberTitan X1 (1 890 000 so‘m)')">Tanlash</button>
+      </div>
+    </div>
+    <div class="card">
+      <div>
+        <div class="icon-box">🛋️</div>
+        <h3>Executive Leather Lux</h3>
+        <ul class="list">
+          <li>Premium nafas oluvchi eko-charm</li>
+          <li>Ikki qavatli yumshoq o‘rindiq</li>
+          <li>160 kg gacha xromlangan karkas</li>
+        </ul>
+      </div>
+      <div>
+        <div class="price">2 450 000 so‘m <s>2 900 000</s></div>
+        <button class="btn" style="width:100%; background:#0f172a;" onclick="tanla('Executive Leather Lux (2 450 000 so‘m)')">Tanlash</button>
+      </div>
+    </div>
+  </div>
+</section>
 
-<footer>© 2026 ErgoChair.uz — Toshkent</footer>
+<section id="afzallik" class="why">
+  <div class="sec">
+    <div class="head"><span>Nega biz?</span><h2>Xarid qilish mutlaqo xavfsiz</h2></div>
+    <div class="grid">
+      <div class="why-box"><span style="font-size:28px;">🚚</span><b>Bepul yetkazish va yig‘ish</b><p style="color:var(--gray); font-size:14px;">Toshkent bo‘ylab 2 soatda olib borib, joyida yig‘ib beramiz.</p></div>
+      <div class="why-box"><span style="font-size:28px;">💳</span><b>Ko‘rib keyin to‘laysiz</b><p style="color:var(--gray); font-size:14px;">Oldindan pul o‘tkazish yo‘q. O‘tirib ko‘rib, yoqsa to‘laysiz.</p></div>
+      <div class="why-box"><span style="font-size:28px;">🏢</span><b>Perechisleniye bor</b><p style="color:var(--gray); font-size:14px;">Ofis va firmalar uchun E-faktura va shartnoma orqali ishlaymiz.</p></div>
+    </div>
+  </div>
+</section>
 
-<script>
-  const WEBHOOK_URL = "";
-  function tanla(nom) {
-    document.getElementById('model').value = nom;
-    document.getElementById('buyurtma').scrollIntoView({behavior:'smooth'});
-  }
-  document.getElementById('f').addEventListener('submit', async function(e) {
-    e.preventDefault();
-    const data = {
-      ism: document.getElementById('ism').value,
-      telefon: document.getElementById('tel').value,
-      model: document.getElementById('model').value
-    };
-    if (WEBHOOK_URL) {
-      await fetch(WEBHOOK_URL, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data) });
-    }
-    document.getElementById('f').reset();
-    document.getElementById('ok').style.display = 'block';
-  });
-</script>
-</body>
-</html>
+<section id="sharh" class="sec">
+  <div class="head"><span>Mijozlar fikri</span><h2>Biz haqimizda nima deyishadi?</h2></div>
+  <div class="grid">
+    <div class="card"><p style="font-style:italic; color:#334155;">"Kuniga 10 soat kompyuterdaman. ErgoMesh Pro olganimdan keyin bel og‘rig‘i yo‘qoldi. 1.5 soatda yetkazib berishdi."</p><b style="margin-top:15px; display:block;">⭐⭐⭐⭐⭐ Jamshid K. (Dasturchi)</b></div>
+    <div class="card"><p style="font-style:italic; color:#334155;">"Ofisimiz uchun 8 ta kreslo oldik. Perechisleniye orqali tez rasmiylashtirib, hammasini o‘zlari yig‘ib berishdi."</p><b style="margin-top:15px; display:block;">⭐⭐⭐⭐⭐ Dilshod A. (Firma rahbari)</b></div>
